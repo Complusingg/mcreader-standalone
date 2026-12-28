@@ -227,16 +227,29 @@ export const parseSectionItem = (
 };
 
 export const parseGenreTags = ($: CheerioAPI): TagSection[] => {
-  const arrayTags: Tag[] = [];
-  for (const tag of $("button.chip[data-group='include_genres']").toArray()) {
-    const title = $(tag).attr("data-value") ?? "";
-
-    if (!title) continue;
-    arrayTags.push({ id: title.replaceAll(" ", "_"), title: title });
+  // The current browse page renders genre controls from embedded JSON.
+  // Older layouts emitted buttons directly, so retain that selector as a fallback.
+  const genreJson = $("script#inkGenres[type='application/json']").text().trim();
+  let genreNames: string[];
+  if (genreJson) {
+    const parsed: unknown = JSON.parse(genreJson);
+    if (!Array.isArray(parsed) || !parsed.every((value) => typeof value === "string")) {
+      throw new Error("Mgeko returned an invalid genre list.");
+    }
+    genreNames = parsed as string[];
+  } else {
+    genreNames = $("button.chip[data-group='include_genres']")
+      .map((_, tag) => $(tag).attr("data-value") ?? "")
+      .get();
   }
 
+  const arrayTags: Tag[] = [
+    ...new Set(genreNames.map((title) => title.trim()).filter(Boolean)),
+  ].map((title) => ({ id: title.replaceAll(" ", "_"), title }));
+  if (!arrayTags.length) throw new Error("No genres found on Mgeko's browse page.");
+
   const statusTags: Tag[] = [];
-  for (const option of $("select#bf-status option").toArray()) {
+  for (const option of $("select#bf-status option, select#status option").toArray()) {
     const value = $(option).attr("value") ?? "";
     const title = $(option).text().trim();
     if (!value) continue;
@@ -244,7 +257,7 @@ export const parseGenreTags = ($: CheerioAPI): TagSection[] => {
   }
 
   const typeTags: Tag[] = [];
-  for (const option of $("select#bf-type option").toArray()) {
+  for (const option of $("select#bf-type option, select#format option").toArray()) {
     const value = $(option).attr("value") ?? "";
     const title = $(option).text().trim();
     if (!value) continue;

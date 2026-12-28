@@ -4,7 +4,7 @@
 
 A one-extension Paperback repository for **Mgeko** (the former McReader source). Target: Paperback **v0.9-r223** beta.
 
-This repository is based on the supplied Inkdex General Extensions 0.9 stable source, commit `1873f02af7a978e1e282938cbec2b607fcfb0e10`, using Paperback toolchain and types `1.0.0-alpha.95`. It contains only Mgeko, version `1.0.0-alpha.29`, and a separately built repository. The Mgeko scraper implementation is unchanged; the icon is an original book graphic.
+This repository is based on the supplied Inkdex General Extensions 0.9 stable source, commit `1873f02af7a978e1e282938cbec2b607fcfb0e10`, using Paperback toolchain and types `1.0.0-alpha.95`. It contains only Mgeko, version `1.0.0-alpha.30`, and a separately built repository. The standalone Discover layout now shows Trending Now (daily popularity), New Series (recently added), Latest Updates, and Genres. Genre choices are loaded from the site's live genre data, and both single-word and multi-word genre filters work. The icon is an original book graphic.
 
 ## Install from your own GitHub Pages repository
 
@@ -36,7 +36,7 @@ The official Paperback toolchain creates `bundles/index.html`, `bundles/versioni
 
 ## Verification
 
-Built and type-checked successfully using the exact dependency versions in the supplied lockfile. The nine extension tests passed: initialisation, sorting options, browse/search results, manga details, chapter list, chapter details, non-empty chapter image URLs, text search, and featured browsing. See `docs/verification.json` for results. This verifies the extension against the Paperback toolchain and the live source at test time; actual installation and rendering inside the user's iPhone beta still require device testing.
+Built and type-checked successfully using the exact dependency versions in the supplied lockfile. All sixteen extension tests passed, including the requested Discover order, all three carousel types, the live genre list, Action/Romance/Martial Arts filtering, and the existing search, manga details, chapter list, and page URL checks. See `docs/verification.json` for results. This verifies the extension against the Paperback toolchain and the live source at test time; actual installation and rendering inside the user's iPhone beta still require device testing.
 
 ## Existing library
 

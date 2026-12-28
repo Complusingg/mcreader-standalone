@@ -13,31 +13,31 @@
         "name": "getSortingOptions",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 5870
+        "duration": 7169
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 550
+        "duration": 3077
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "pass",
-        "duration": 901
+        "duration": 580
       },
       {
         "name": "getChapterDetails",
         "runner": {},
         "status": "pass",
-        "duration": 704
+        "duration": 680
       },
       {
         "name": "chapter contains page URLs",
@@ -49,20 +49,62 @@
         "name": "text search returns results",
         "runner": {},
         "status": "pass",
-        "duration": 497
+        "duration": 381
       },
       {
-        "name": "featured browse returns results",
+        "name": "discover sections use the requested order",
         "runner": {},
         "status": "pass",
-        "duration": 1142
+        "duration": 0
+      },
+      {
+        "name": "trending_now returns the correct carousel items",
+        "runner": {},
+        "status": "pass",
+        "duration": 1077
+      },
+      {
+        "name": "new_series returns the correct carousel items",
+        "runner": {},
+        "status": "pass",
+        "duration": 869
+      },
+      {
+        "name": "latest_updates returns the correct carousel items",
+        "runner": {},
+        "status": "pass",
+        "duration": 980
+      },
+      {
+        "name": "genre section contains live genre choices",
+        "runner": {},
+        "status": "pass",
+        "duration": 898
+      },
+      {
+        "name": "genre tap filters to Action",
+        "runner": {},
+        "status": "pass",
+        "duration": 2451
+      },
+      {
+        "name": "genre tap filters to Romance",
+        "runner": {},
+        "status": "pass",
+        "duration": 2497
+      },
+      {
+        "name": "genre tap filters to Martial Arts",
+        "runner": {},
+        "status": "pass",
+        "duration": 2161
       }
     ],
     "summary": {
-      "passed": 9,
+      "passed": 16,
       "failed": 0,
-      "total": 9,
-      "duration": 9665
+      "total": 16,
+      "duration": 22820
     }
   }
 }

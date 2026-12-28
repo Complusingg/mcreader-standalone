@@ -71,13 +71,13 @@ export class MgekoExtension implements ExtensionImpl<typeof MgekoConfig> {
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     return [
       {
-        id: "popular_all_time",
-        title: "Popular All Time",
+        id: "trending_now",
+        title: "Trending Now",
         type: DiscoverSectionType.featured,
       },
       {
-        id: "top_rated",
-        title: "Top Rated",
+        id: "new_series",
+        title: "New Series",
         type: DiscoverSectionType.prominentCarousel,
       },
       {
@@ -98,10 +98,15 @@ export class MgekoExtension implements ExtensionImpl<typeof MgekoConfig> {
     metadata: PageMetadata | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
     switch (section.id) {
+      case "trending_now":
+        return this.getFilteredSectionItems("popular_daily", "featuredCarouselItem", metadata);
+      case "new_series":
+        return this.getFilteredSectionItems("recently_added", "prominentCarouselItem", metadata);
+      // Handle an old cached Discover section until the app reloads its section list.
       case "popular_all_time":
-        return this.getFilteredSectionItems("popular_all_time", "featuredCarouselItem", metadata);
+        return this.getFilteredSectionItems("popular_daily", "featuredCarouselItem", metadata);
       case "top_rated":
-        return this.getFilteredSectionItems("rating", "prominentCarouselItem", metadata);
+        return this.getFilteredSectionItems("recently_added", "prominentCarouselItem", metadata);
       case "latest_updates":
         return this.getFilteredSectionItems("latest", "simpleCarouselItem", metadata);
       case "genres":
@@ -200,7 +205,7 @@ export class MgekoExtension implements ExtensionImpl<typeof MgekoConfig> {
     sortingOption?: SortingOption,
   ): Promise<PagedResults<SearchResultItem>> {
     const page: number = metadata?.page ?? 1;
-    const isQuerySearch = query.title?.trim().length ?? 0 != 0;
+    const isQuerySearch = (query.title?.trim().length ?? 0) !== 0;
 
     // Regular search
     if (isQuerySearch) {
@@ -228,16 +233,18 @@ export class MgekoExtension implements ExtensionImpl<typeof MgekoConfig> {
       const searchMeta = query.metadata ?? {};
       const genres = searchMeta.genres ?? {};
 
+      // Paperback uses stable underscore IDs, but Mgeko expects the website's
+      // literal genre labels (e.g. "Martial Arts", not "Martial_Arts").
       const genreIncluded = Object.entries(genres)
         .filter(([, value]) => value === "included")
-        .map(([key]) => key)
+        .map(([key]) => key.replaceAll("_", " "))
         .join(",");
 
       urlBuilder.setQueryItem("include_genres", genreIncluded);
 
       const genreExcluded = Object.entries(genres)
         .filter(([, value]) => value === "excluded")
-        .map(([key]) => key)
+        .map(([key]) => key.replaceAll("_", " "))
         .join(",");
 
       urlBuilder.setQueryItem("exclude_genres", genreExcluded);
@@ -319,7 +326,8 @@ export class MgekoExtension implements ExtensionImpl<typeof MgekoConfig> {
   }
 
   async getGenreSectionItems(): Promise<PagedResults<DiscoverSectionItem>> {
-    const genres = (await this.getGenreTags())[0]!;
+    const genres = (await this.getGenreTags()).find((section) => section.id === "genres");
+    if (!genres?.tags.length) throw new Error("No genres found on Mgeko.");
 
     return {
       items: genres.tags.map((genre) => ({
