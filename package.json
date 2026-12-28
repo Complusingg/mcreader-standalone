@@ -1,7 +1,7 @@
 {
   "name": "mcreader-standalone",
   "private": true,
-  "description": "Standalone Paperback 0.9 repository for Mgeko (formerly McReader), based on the Inkdex source.",
+  "description": "Paperback 0.9 extensions: Mgeko, Asura Scans, Demonic Scans, HiveToons, QiManga, and Comix.",
   "type": "module",
   "scripts": {
     "tsc": "tsc",

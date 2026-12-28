@@ -106,5 +106,340 @@
       "total": 16,
       "duration": 22820
     }
+  },
+  "AsuraScans": {
+    "console": [],
+    "name": "AsuraScans tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "pass",
+        "duration": 4074
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Cloudflare bypass is required",
+        "duration": 4164,
+        "cloudflare": true
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 1,
+        "cloudflare": true
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 0,
+        "cloudflare": true
+      },
+      {
+        "name": "Discover returns series",
+        "runner": {},
+        "status": "pass",
+        "duration": 3284
+      },
+      {
+        "name": "chapter returns pages",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No chapter pages",
+        "duration": 0,
+        "cloudflare": true
+      }
+    ],
+    "summary": {
+      "passed": 3,
+      "failed": 4,
+      "total": 7,
+      "duration": 11526
+    }
+  },
+  "MangaDemon": {
+    "console": [],
+    "name": "MangaDemon tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 3419
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "pass",
+        "duration": 466
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 453
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "pass",
+        "duration": 713
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 3863
+      },
+      {
+        "name": "Discover returns series",
+        "runner": {},
+        "status": "pass",
+        "duration": 547
+      },
+      {
+        "name": "chapter returns pages",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      }
+    ],
+    "summary": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "duration": 9462
+    }
+  },
+  "HiveToons": {
+    "console": [],
+    "name": "HiveToons tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "pass",
+        "duration": 3439
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 305
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "pass",
+        "duration": 647
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 327
+      },
+      {
+        "name": "Discover returns series",
+        "runner": {},
+        "status": "pass",
+        "duration": 341
+      },
+      {
+        "name": "chapter returns pages",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      }
+    ],
+    "summary": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "duration": 5061
+    }
+  },
+  "QiScans": {
+    "console": [
+      {
+        "time": 1798489577545,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0.992"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798489581521,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798489582522,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798489583522,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798489583867,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      }
+    ],
+    "name": "QiScans tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "pass",
+        "duration": 3978
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 302
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "pass",
+        "duration": 1018
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 1027
+      },
+      {
+        "name": "Discover returns series",
+        "runner": {},
+        "status": "pass",
+        "duration": 536
+      },
+      {
+        "name": "chapter returns pages",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      }
+    ],
+    "summary": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "duration": 6863
+    }
+  },
+  "Comix": {
+    "console": [],
+    "name": "Comix tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 3716
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 321
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 323
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 0
+      },
+      {
+        "name": "public homepage Discover sections return series",
+        "runner": {},
+        "status": "pass",
+        "duration": 1383
+      },
+      {
+        "name": "public series detail is populated",
+        "runner": {},
+        "status": "pass",
+        "duration": 312
+      }
+    ],
+    "summary": {
+      "passed": 4,
+      "failed": 3,
+      "total": 7,
+      "duration": 6056
+    }
   }
 }
