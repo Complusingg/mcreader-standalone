@@ -1,5 +1,7 @@
 # McReader Standalone — Paperback 0.9
 
+**[Install McReader (Mgeko) in Paperback](https://complusingg.github.io/mcreader-standalone/install.html?open=1)**
+
 A one-extension Paperback repository for **Mgeko** (the former McReader source). Target: Paperback **v0.9-r223** beta.
 
 This repository is based on the supplied Inkdex General Extensions 0.9 stable source, commit `1873f02af7a978e1e282938cbec2b607fcfb0e10`, using Paperback toolchain and types `1.0.0-alpha.95`. It contains only Mgeko, version `1.0.0-alpha.29`, and a separately built repository. The Mgeko scraper implementation is unchanged; the icon is an original book graphic.
