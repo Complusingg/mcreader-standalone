@@ -1,1 +1,45 @@
-# mcreader-standalone
+# McReader Standalone — Paperback 0.9
+
+A one-extension Paperback repository for **Mgeko** (the former McReader source). Target: Paperback **v0.9-r223** beta.
+
+This repository is based on the supplied Inkdex General Extensions 0.9 stable source, commit `1873f02af7a978e1e282938cbec2b607fcfb0e10`, using Paperback toolchain and types `1.0.0-alpha.95`. It contains only Mgeko, version `1.0.0-alpha.29`, and a separately built repository. The Mgeko scraper implementation is unchanged; the icon is an original book graphic.
+
+## Install from your own GitHub Pages repository
+
+The `docs/` folder already contains a complete **compiled repository**. No Node.js installation, building, or GitHub Actions configuration is required for the initial deployment.
+
+1. Extract the delivered ZIP.
+2. Create a new **public** GitHub repository named `mcreader-standalone`.
+3. Upload all files and folders inside the extracted project directory to the repository's main branch. Preserve the directory structure (especially `docs/Mgeko/`).
+4. Open the repository's Settings → Pages. Under Build and deployment, select **Deploy from a branch**, then **main**, then **/docs**. Save.
+5. Wait for GitHub to report the site is deployed. Its URL should be:
+   `https://YOUR-GITHUB-USERNAME.github.io/mcreader-standalone/`
+6. Open that URL in Safari and use the generated install page, or copy the exact published base URL into Paperback → Settings → Extensions → + → Source Repository.
+7. Install the source named **Mgeko**.
+
+If Paperback says “File not found,” open the deployed site URL plus `versioning.json` in Safari. It should show JSON containing exactly one source, with the ID `Mgeko`. If it does not, verify that Pages is deployed from **main /docs**, not the repository root, and that the `docs/versioning.json` file exists.
+
+## Rebuilding (optional)
+
+Use Node.js 24 or later in the project directory:
+
+```sh
+npm ci
+npm run tsc
+npm run bundle
+npm test -- Mgeko
+```
+
+The official Paperback toolchain creates `bundles/index.html`, `bundles/versioning.json` and `bundles/Mgeko/`. To publish a newer build, replace the corresponding files under `docs/` with these outputs, retain `docs/.nojekyll`, and update the corresponding source archive and verification record. Do not publish the generated `bundles/tests/` directory.
+
+## Verification
+
+Built and type-checked successfully using the exact dependency versions in the supplied lockfile. The nine extension tests passed: initialisation, sorting options, browse/search results, manga details, chapter list, chapter details, non-empty chapter image URLs, text search, and featured browsing. See `docs/verification.json` for results. This verifies the extension against the Paperback toolchain and the live source at test time; actual installation and rendering inside the user's iPhone beta still require device testing.
+
+## Existing library
+
+The extension deliberately retains the 0.9 upstream source ID **Mgeko** and its manga/chapter IDs. The old Netsky source ID **McReader** may be different; automatic migration of your old library is not verified. Back up the library and keep the old extension until you have confirmed everything works.
+
+## Credits and license
+
+The Mgeko extension was developed by the Inkdex maintainers. Source: https://github.com/inkdex/general-extensions/tree/0.9/stable/src/Mgeko . The extension is AGPL-3.0-or-later; the original notices and relevant upstream licenses are retained. The standalone packaging is an independent adaptation, not an official Inkdex or Paperback release. Use the extension only for content you are authorized to access.

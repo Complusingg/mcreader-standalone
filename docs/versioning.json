@@ -1,0 +1,37 @@
+{
+  "buildTime": "2026-12-28T19:37:23.773Z",
+  "builtWith": {
+    "toolchain": "1.0.0-alpha.95",
+    "types": "1.0.0-alpha.95"
+  },
+  "repository": {
+    "name": "mcreader-standalone",
+    "description": "Standalone Paperback 0.9 repository for Mgeko (formerly McReader), based on the Inkdex source."
+  },
+  "sources": [
+    {
+      "name": "Mgeko",
+      "description": "Extension that pulls content from mgeko.cc.",
+      "version": "1.0.0-alpha.29",
+      "icon": "icon.png",
+      "language": "en",
+      "contentRating": "SAFE",
+      "capabilities": [
+        1,
+        16,
+        4,
+        64,
+        32
+      ],
+      "badges": [],
+      "developers": [
+        {
+          "name": "Inkdex",
+          "website": "https://inkdex.github.io",
+          "github": "https://github.com/inkdex"
+        }
+      ],
+      "id": "Mgeko"
+    }
+  ]
+}

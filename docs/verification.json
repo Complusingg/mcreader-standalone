@@ -1,0 +1,68 @@
+{
+  "Mgeko": {
+    "console": [],
+    "name": "Mgeko tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "pass",
+        "duration": 5870
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 550
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "pass",
+        "duration": 901
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "pass",
+        "duration": 704
+      },
+      {
+        "name": "chapter contains page URLs",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "text search returns results",
+        "runner": {},
+        "status": "pass",
+        "duration": 497
+      },
+      {
+        "name": "featured browse returns results",
+        "runner": {},
+        "status": "pass",
+        "duration": 1142
+      }
+    ],
+    "summary": {
+      "passed": 9,
+      "failed": 0,
+      "total": 9,
+      "duration": 9665
+    }
+  }
+}
