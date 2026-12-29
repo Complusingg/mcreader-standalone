@@ -10,7 +10,7 @@ import type { AtsuMangaPageResponse } from "./models";
 export function parseContentRating(
   isAdult: boolean,
   rating?: AtsuContentRating | null,
-): ContentRating | undefined {
+): ContentRating {
   if (
     isAdult ||
     rating === AtsuContentRating.Erotica ||
@@ -19,8 +19,7 @@ export function parseContentRating(
     return ContentRating.ADULT;
   }
   if (rating === AtsuContentRating.Suggestive) return ContentRating.MATURE;
-  if (rating === AtsuContentRating.Safe) return ContentRating.EVERYONE;
-  return undefined;
+  return ContentRating.EVERYONE;
 }
 
 export function parseMangaPage(html: string): AtsuMangaPageResponse["mangaPage"] {
