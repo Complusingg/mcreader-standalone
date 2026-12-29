@@ -110,30 +110,30 @@
   "AsuraScans": {
     "console": [
       {
-        "time": 1798507860557,
+        "time": 1798509725280,
         "args": [
-          "[BasicRateLimiter] rate limit hit, sleeping for 1.854"
+          "[BasicRateLimiter] rate limit hit, sleeping for 1.84"
         ],
         "method": "log"
       },
       {
-        "time": 1798507865127,
-        "args": [
-          "[BasicRateLimiter] rate limit hit, sleeping for 1.831"
-        ],
-        "method": "log"
-      },
-      {
-        "time": 1798507867167,
+        "time": 1798509733250,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 1.793"
         ],
         "method": "log"
       },
       {
-        "time": 1798507868960,
+        "time": 1798509735345,
         "args": [
-          "[BasicRateLimiter] rate limit hit, sleeping for 0"
+          "[BasicRateLimiter] rate limit hit, sleeping for 1.702"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798509738907,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0.31200000000000006"
         ],
         "method": "log"
       }
@@ -144,25 +144,25 @@
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 4462
+        "duration": 3838
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 3636
+        "duration": 2204
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "pass",
-        "duration": 147
+        "duration": 160
       },
       {
         "name": "getChapterDetails",
@@ -174,7 +174,13 @@
         "name": "Discover returns series",
         "runner": {},
         "status": "pass",
-        "duration": 4227
+        "duration": 4779
+      },
+      {
+        "name": "New Series cover downloads as an image",
+        "runner": {},
+        "status": "pass",
+        "duration": 2811
       },
       {
         "name": "chapter returns pages",
@@ -192,44 +198,44 @@
         "name": "Discover section 1 has correct content",
         "runner": {},
         "status": "pass",
-        "duration": 170
+        "duration": 207
       },
       {
         "name": "Discover section 2 has correct content",
         "runner": {},
         "status": "pass",
-        "duration": 170
+        "duration": 175
       },
       {
         "name": "Discover section 3 has correct content",
         "runner": {},
         "status": "pass",
-        "duration": 1869
+        "duration": 1920
       },
       {
         "name": "Discover section 4 has correct content",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "Action genre filters real search results",
         "runner": {},
         "status": "pass",
-        "duration": 5337
+        "duration": 3562
       },
       {
         "name": "Romance genre filters real search results",
         "runner": {},
         "status": "pass",
-        "duration": 9770
+        "duration": 1099
       }
     ],
     "summary": {
-      "passed": 14,
+      "passed": 15,
       "failed": 0,
-      "total": 14,
-      "duration": 29963
+      "total": 15,
+      "duration": 20928
     }
   },
   "MangaDemon": {

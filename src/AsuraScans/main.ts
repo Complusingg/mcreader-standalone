@@ -9,7 +9,6 @@ import {
   type ChapterProviding,
   type CloudflareBypassRequestProviding,
   CloudflareError,
-  ContentRating,
   type Cookie,
   CookieStorageInterceptor,
   type DiscoverSection,
@@ -34,6 +33,7 @@ import {
 import * as cheerio from "cheerio";
 import type { CheerioAPI } from "cheerio";
 import * as htmlparser2 from "htmlparser2";
+import sourceInfo from "./pbconfig";
 import { AsuraScansSearchForm, GENRE_OPTIONS, type AsuraScansSearchMeta } from "./forms";
 import { AsuraScansSettingsForm, getHidePremium } from "./settings";
 
@@ -203,6 +203,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
             : section.id === "new" ? "prominentCarouselItem" : "simpleCarouselItem",
         mangaId,
         imageUrl: manga.cover,
+        contentRating: sourceInfo.contentRating,
         title: manga.title ?? "",
         metadata: undefined,
       });
@@ -252,6 +253,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
         mangaId,
         title: manga.title ?? "",
         imageUrl: manga.cover,
+        contentRating: sourceInfo.contentRating,
         metadata: undefined,
       });
     }
@@ -292,7 +294,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
         author: series.author,
         artist: series.artist,
         synopsis: this.buildDescription(series),
-        contentRating: ContentRating.EVERYONE,
+        contentRating: sourceInfo.contentRating,
         status: this.parseStatus(series.status),
         tagGroups,
         shareUrl: `${BASE_URL}/comics/${slug}`,

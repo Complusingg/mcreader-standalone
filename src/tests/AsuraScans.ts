@@ -12,6 +12,15 @@ export async function runTests(logger: TestLogger) {
     const results = await AsuraScans.getDiscoverSectionItems(section, undefined);
     if (!results.items.length) throw new Error("No series in " + section.title);
   });
+  suite.test("New Series cover downloads as an image", async () => {
+    const section = (await AsuraScans.getDiscoverSections())[1]!;
+    const first = (await AsuraScans.getDiscoverSectionItems(section, undefined)).items[0];
+    if (first?.type !== "prominentCarouselItem" || !first.imageUrl) throw new Error("Missing cover");
+    const [response, bytes] = await Application.scheduleRequest({url: first.imageUrl, method: "GET"});
+    if (response.status !== 200 || !response.headers?.["content-type"]?.startsWith("image/") || !bytes.byteLength) {
+      throw new Error("Invalid cover response " + response.status);
+    }
+  });
   suite.test("chapter returns pages", async () => {
     const details = suite.state["ChapterProviding.getChapterDetails"] as { pages?: unknown[] } | undefined;
     if (!details?.pages?.length) throw new Error("No chapter pages");
@@ -28,6 +37,9 @@ export async function runTests(logger: TestLogger) {
       const section = (await AsuraScans.getDiscoverSections())[index];
       if (!section) throw new Error("No section");
       const data = await AsuraScans.getDiscoverSectionItems(section, undefined);
+      if (index !== 3 && data.items.some(i => !("contentRating" in i) || i.contentRating !== sourceInfo.contentRating)) {
+        throw new Error("Missing or inconsistent content rating in " + section.title);
+      }
       if (!data.items.length || data.items.some(i => i.type !== itemType)) throw new Error("Empty or mismatched section: " + section.title);
     });
   }
@@ -37,6 +49,7 @@ export async function runTests(logger: TestLogger) {
     const item = data.items.find(g => g.type === "genresCarouselItem" && g.name.toLowerCase() === "action");
     if (!item || item.type !== "genresCarouselItem") throw new Error("Action genre missing");
     const result = await AsuraScans.getSearchResults(item.searchQuery as never, undefined, undefined);
+    if (result.items.some(i => i.contentRating !== sourceInfo.contentRating)) throw new Error("Missing search rating");
     if (!result.items.length) throw new Error("Genre search is empty");
     const first = await AsuraScans.getMangaDetails(result.items[0]!.mangaId);
     const tags = first.mangaInfo.tagGroups?.flatMap(g=>g.tags) ?? [];
@@ -48,6 +61,7 @@ export async function runTests(logger: TestLogger) {
     const item = data.items.find(g => g.type === "genresCarouselItem" && g.name.toLowerCase() === "romance");
     if (!item || item.type !== "genresCarouselItem") throw new Error("Romance genre missing");
     const result = await AsuraScans.getSearchResults(item.searchQuery as never, undefined, undefined);
+    if (result.items.some(i => i.contentRating !== sourceInfo.contentRating)) throw new Error("Missing search rating");
     if (!result.items.length) throw new Error("Genre search is empty");
     const first = await AsuraScans.getMangaDetails(result.items[0]!.mangaId);
     const tags = first.mangaInfo.tagGroups?.flatMap(g=>g.tags) ?? [];
