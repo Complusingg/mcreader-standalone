@@ -7,7 +7,7 @@ export default {
   name: "Asura Scans",
   description:
     "Asura Scans - custom source (asurascans.com). Converted from keiyoushi.",
-  version: "1.0.0-alpha.1",
+  version: "1.0.0-alpha.2",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,

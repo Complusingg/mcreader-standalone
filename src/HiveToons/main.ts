@@ -96,26 +96,9 @@ export class HiveToonsExtension implements ExtensionImpl<typeof HiveToonsConfig>
 
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     return [
-      {
-        id: SECTIONS.POPULAR,
-        title: "Popular",
-        type: DiscoverSectionType.featured,
-      },
-      {
-        id: SECTIONS.NOVELS,
-        title: "Top Novels",
-        type: DiscoverSectionType.prominentCarousel,
-      },
-      {
-        id: SECTIONS.HOT,
-        title: "Hot Releases",
-        type: DiscoverSectionType.prominentCarousel,
-      },
-      {
-        id: SECTIONS.NEW,
-        title: "Latest Updates",
-        type: DiscoverSectionType.chapterUpdates,
-      },
+      { id: SECTIONS.HOT, title: "Trending Now", type: DiscoverSectionType.featured },
+      { id: "new_series", title: "New Series", type: DiscoverSectionType.prominentCarousel },
+      { id: SECTIONS.NEW, title: "Latest Updates", type: DiscoverSectionType.simpleCarousel },
       { id: SECTIONS.GENRES, title: "Genres", type: DiscoverSectionType.genres },
     ];
   }
@@ -129,8 +112,12 @@ export class HiveToonsExtension implements ExtensionImpl<typeof HiveToonsConfig>
         return this.getPopularSectionItems(metadata);
       case SECTIONS.NOVELS:
         return this.getNovelsSectionItems(metadata);
-      case SECTIONS.HOT:
-        return this.getHotReleasesSectionItems(metadata);
+      case SECTIONS.HOT: {
+        const result = await this.getHotReleasesSectionItems(metadata);
+        return { ...result, items: result.items.flatMap((i) => i.type === "prominentCarouselItem" ? [{ ...i, type: "featuredCarouselItem" as const, supertitle: i.subtitle }] : []) };
+      }
+      case "new_series":
+        return this.getNewSeriesSectionItems(metadata);
       case SECTIONS.NEW:
         return this.getLatestUpdatesSectionItems(metadata);
       case SECTIONS.GENRES:
@@ -235,6 +222,37 @@ export class HiveToonsExtension implements ExtensionImpl<typeof HiveToonsConfig>
     return { items, metadata: hasNextPage ? { page: page + 1 } : undefined };
   }
 
+  private async getNewSeriesSectionItems(
+    metadata: PageMetadata | undefined,
+  ): Promise<PagedResults<DiscoverSectionItem>> {
+    const page = metadata?.page ?? 1;
+    const url = new URL(API_URL)
+      .addPathComponent("query")
+      .setQueryItem("page", page.toString())
+      .setQueryItem("perPage", PAGE_SIZE.toString())
+      .setQueryItem("orderBy", "createdAt")
+      .setQueryItem("orderDirection", "desc")
+      .toString();
+
+    const data = await fetchJSON<HiveToonsSearchResponse>({
+      url,
+      method: "GET",
+    });
+    const items: DiscoverSectionItem[] = parseMangaList(data.posts ?? [])
+      .filter((post) => !post.isNovel)
+      .map((post) => ({
+        type: "prominentCarouselItem",
+        mangaId: post.mangaId,
+        title: post.title,
+        imageUrl: post.imageUrl,
+        subtitle: post.subtitle || undefined,
+        contentRating: post.contentRating,
+      }));
+
+    const hasNextPage = data.totalCount > page * PAGE_SIZE;
+    return { items, metadata: hasNextPage ? { page: page + 1 } : undefined };
+  }
+
   private async getHotReleasesSectionItems(
     metadata: PageMetadata | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
@@ -283,13 +301,11 @@ export class HiveToonsExtension implements ExtensionImpl<typeof HiveToonsConfig>
     const items: DiscoverSectionItem[] = parseMangaList(data.posts ?? [])
       .filter((post) => !post.isNovel && Boolean(post.latestChapterId))
       .map((post) => ({
-        type: "chapterUpdatesCarouselItem",
+        type: "simpleCarouselItem",
         mangaId: post.mangaId,
-        chapterId: post.latestChapterId!,
         title: post.title,
         imageUrl: post.imageUrl,
         subtitle: post.subtitle,
-        publishDate: post.publishDate,
         contentRating: post.contentRating,
       }));
 

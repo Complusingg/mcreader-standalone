@@ -108,11 +108,11 @@ export function parseDiscoverItems(
     case "featured":
       return parseProminentItems(data.banners ?? []);
     case "popular":
-      return parseChapterUpdateItems(data.popular ?? []);
+      return parseProminentItems(data.popular ?? []);
     case "pinned":
       return parseChapterUpdateItems(data.pinned ?? []);
     case "new":
-      return parseChapterUpdateItems(data.newSeries ?? []);
+      return parseProminentItems(data.newSeries ?? []);
     case "editors-pick":
       return parseSimpleItems(data.editorsPick ?? []);
     default:

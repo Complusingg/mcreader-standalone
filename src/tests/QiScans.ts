@@ -23,5 +23,42 @@ export async function runTests(logger: TestLogger) {
     const details = suite.state["ChapterProviding.getChapterDetails"] as { pages?: unknown[] } | undefined;
     if (!details?.pages?.length) throw new Error("No chapter pages");
   });
+
+  suite.test("uniform Discover layout", async () => {
+    const sections = await QiScans.getDiscoverSections();
+    if (sections.map((section) => section.title).join("|") !== "Trending Now|New Series|Latest Updates|Genres") {
+      throw new Error("Unexpected Discover section order");
+    }
+  });
+  for (const [index, itemType] of [[0, "featuredCarouselItem"], [1, "prominentCarouselItem"], [2, "simpleCarouselItem"], [3, "genresCarouselItem"]] as const) {
+    suite.test("Discover section " + (index + 1) + " has correct content", async () => {
+      const section = (await QiScans.getDiscoverSections())[index];
+      if (!section) throw new Error("No section");
+      const data = await QiScans.getDiscoverSectionItems(section, undefined);
+      if (!data.items.length || data.items.some(i => i.type !== itemType)) throw new Error("Empty or mismatched section: " + section.title);
+    });
+  }
+  suite.test("Action genre filters real search results", async () => {
+    const section = (await QiScans.getDiscoverSections())[3]!;
+    const data = await QiScans.getDiscoverSectionItems(section, undefined);
+    const item = data.items.find(g => g.type === "genresCarouselItem" && g.name.toLowerCase() === "action");
+    if (!item || item.type !== "genresCarouselItem") throw new Error("Action genre missing");
+    const result = await QiScans.getSearchResults(item.searchQuery as never, undefined, undefined);
+    if (!result.items.length) throw new Error("Genre search is empty");
+    const first = await QiScans.getMangaDetails(result.items[0]!.mangaId);
+    const tags = first.mangaInfo.tagGroups?.flatMap(g=>g.tags) ?? [];
+    if (!tags.some(t=>t.title.toLowerCase()==="action")) throw new Error("First result did not have Action genre");
+  });
+  suite.test("Romance genre filters real search results", async () => {
+    const section = (await QiScans.getDiscoverSections())[3]!;
+    const data = await QiScans.getDiscoverSectionItems(section, undefined);
+    const item = data.items.find(g => g.type === "genresCarouselItem" && g.name.toLowerCase() === "romance");
+    if (!item || item.type !== "genresCarouselItem") throw new Error("Romance genre missing");
+    const result = await QiScans.getSearchResults(item.searchQuery as never, undefined, undefined);
+    if (!result.items.length) throw new Error("Genre search is empty");
+    const first = await QiScans.getMangaDetails(result.items[0]!.mangaId);
+    const tags = first.mangaInfo.tagGroups?.flatMap(g=>g.tags) ?? [];
+    if (!tags.some(t=>t.title.toLowerCase()==="romance")) throw new Error("First result did not have Romance genre");
+  });
   await suite.run();
 }

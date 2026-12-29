@@ -34,7 +34,7 @@ import {
 import * as cheerio from "cheerio";
 import type { CheerioAPI } from "cheerio";
 import * as htmlparser2 from "htmlparser2";
-import { AsuraScansSearchForm, type AsuraScansSearchMeta } from "./forms";
+import { AsuraScansSearchForm, GENRE_OPTIONS, type AsuraScansSearchMeta } from "./forms";
 import { AsuraScansSettingsForm, getHidePremium } from "./settings";
 
 const BASE_URL = "https://asurascans.com";
@@ -107,9 +107,9 @@ class AsuraScansInterceptor extends PaperbackInterceptor {
     request.headers = {
       ...request.headers,
       referer: `${BASE_URL}/`,
-      origin: BASE_URL,
       "user-agent": await Application.getDefaultUserAgent(),
-      accept: "application/json, text/plain, */*",
+      accept: request.url.startsWith(API_URL) ? "application/json, text/plain, */*" : "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+      ...(request.url.startsWith(API_URL) ? { origin: BASE_URL } : {}),
       "accept-language": "en-US,en;q=0.5",
     };
     return request;
@@ -170,16 +170,10 @@ class AsuraScansExtension implements AsuraScansImplementation {
 
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     return [
-      {
-        id: "popular",
-        title: "Popular",
-        type: DiscoverSectionType.featured,
-      },
-      {
-        id: "latest",
-        title: "Latest Updates",
-        type: DiscoverSectionType.simpleCarousel,
-      },
+      {id: "popular", title: "Trending Now", type: DiscoverSectionType.featured},
+      {id: "new", title: "New Series", type: DiscoverSectionType.prominentCarousel},
+      {id: "latest", title: "Latest Updates", type: DiscoverSectionType.simpleCarousel},
+      {id: "genres", title: "Genres", type: DiscoverSectionType.genres},
     ];
   }
 
@@ -187,8 +181,13 @@ class AsuraScansExtension implements AsuraScansImplementation {
     section: DiscoverSection,
     metadata: Metadata | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
+    if (section.id === "genres") return {items: GENRE_OPTIONS.map((g) => ({
+      type: "genresCarouselItem",
+      name: g.title,
+      searchQuery: {title: "", metadata: { searchMeta: {genres: [g.id], sort: [], status: [], type: [], minChapters: ""} }},
+    }))};
     const page = (metadata as { page?: number })?.page ?? 1;
-    const sort = section.id === "popular" ? "popular" : "latest";
+    const sort = section.id === "popular" ? "popular" : section.id === "new" ? "update" : "latest";
     const url = `${API_URL}/series?offset=${(page - 1) * LIMIT}&limit=${LIMIT}&sort=${sort}&order=desc`;
     const response = await this.fetchJson<SeriesListResponse>(url);
     const list = response.data ?? [];
@@ -201,7 +200,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
         type:
           section.id === "popular"
             ? "featuredCarouselItem"
-            : "simpleCarouselItem",
+            : section.id === "new" ? "prominentCarouselItem" : "simpleCarouselItem",
         mangaId,
         imageUrl: manga.cover,
         title: manga.title ?? "",
@@ -215,8 +214,8 @@ class AsuraScansExtension implements AsuraScansImplementation {
     };
   }
 
-  async getAdvancedSearchForm(): Promise<AdvancedSearchForm> {
-    return new AsuraScansSearchForm();
+  async getAdvancedSearchForm(query: SearchQuery<Metadata>): Promise<AdvancedSearchForm> {
+    return new AsuraScansSearchForm((query.metadata as {searchMeta?: AsuraScansSearchMeta} | undefined)?.searchMeta);
   }
 
   async getSearchResults(
@@ -226,7 +225,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
     const page = (metadata as { page?: number })?.page ?? 1;
     const searchMeta = (query.metadata as { searchMeta?: AsuraScansSearchMeta })
       ?.searchMeta;
-    const titleQuery = query.title.trim();
+    const titleQuery = (query.title ?? "").trim();
 
     let url = `${API_URL}/series?offset=${(page - 1) * LIMIT}&limit=${LIMIT}`;
     if (titleQuery) url += `&search=${encodeURIComponent(titleQuery)}`;
@@ -485,7 +484,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
       url,
       method: "GET",
     });
-    if (response.status === 404) throw new Error("Content not found");
+    if (response.status >= 400) throw new Error("Asura Scans request failed: HTTP " + response.status);
     return JSON.parse(Application.arrayBufferToUTF8String(data)) as T;
   }
 
@@ -494,7 +493,7 @@ class AsuraScansExtension implements AsuraScansImplementation {
       url,
       method: "GET",
     });
-    if (response.status === 404) throw new Error("Content not found");
+    if (response.status >= 400) throw new Error("Asura Scans request failed: HTTP " + response.status);
     const htmlStr = Application.arrayBufferToUTF8String(data);
     const dom = htmlparser2.parseDocument(htmlStr);
     return cheerio.load(dom);

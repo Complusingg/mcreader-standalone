@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142837">
+<title>Install MangaFire · Paperback 0.9</title>
+<style>
+:root { color-scheme: dark; font-family: -apple-system,BlinkMacSystemFont,system-ui,sans-serif; background:#101b24; color:#eaf4f4; }
+* { box-sizing:border-box; }
+body { min-height:100svh; margin:0; display:grid; place-items:center; padding:24px; }
+main { width:min(100%,440px); padding:32px 24px; background:#172b37; border:1px solid #2d4a57; border-radius:24px; text-align:center; }
+img { width:96px; height:96px; border-radius:22px; }
+h1 { font-size:1.75rem; margin:18px 0 6px; line-height:1.2; }
+p { font-size:1rem; color:#b2c6cb; line-height:1.55; margin:10px 0 24px; }
+a { color:#9ce5da; }
+.install { display:block; background:#89e6db; color:#102b33; font-weight:750; font-size:1.04rem; border-radius:14px; padding:16px 12px; text-decoration:none; }
+.install:focus-visible,a:focus-visible { outline:3px solid white; outline-offset:4px; }
+.secondary { display:block; margin-top:18px; padding:9px; }
+small { display:block; color:#b2c6cb; overflow-wrap:anywhere; margin-top:18px; font-size:0.86rem; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Install MangaFire</h1>
+<p>Paperback 0.9 • MangaFire</p>
+<a id="install" href="paperback://installExtensions?data=W1siTWFuZ2FGaXJlIiwiaHR0cHM6Ly9jb21wbHVzaW5nZy5naXRodWIuaW8vbWNyZWFkZXItc3RhbmRhbG9uZSJdXQ==" class="install">Install MangaFire in Paperback</a>
+<a class="secondary" href="paperback://addRepo?displayName=McReader%20Standalone&url=https%3A%2F%2Fcomplusingg.github.io%2Fmcreader-standalone">Add repository instead</a>
+<small>MangaFire uses the site’s JavaScript reader and needs an iPhone test. Your existing Mgeko installation is unchanged.</small><small>If Paperback did not open automatically, tap Install in Paperback. If your in-app browser blocks it, open this page in Safari.</small>
+</main>
+<script>
+// An explicit visit to ?open=1 requests the native app. If automatic app opening is
+// blocked, the direct link above remains available for a user-initiated tap.
+if (new URLSearchParams(location.search).get("open") === "1") {
+  try { location.href = document.getElementById("install").href; } catch (_) { /* the visible link is still available */ }
+}
+</script>
+</body>
+</html>

@@ -108,65 +108,128 @@
     }
   },
   "AsuraScans": {
-    "console": [],
+    "console": [
+      {
+        "time": 1798507860557,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1.854"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507865127,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1.831"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507867167,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1.793"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507868960,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0"
+        ],
+        "method": "log"
+      }
+    ],
     "name": "AsuraScans tests",
     "tests": [
       {
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 0
+        "duration": 1
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 4074
+        "duration": 4462
       },
       {
         "name": "getMangaDetails",
         "runner": {},
-        "status": "fail",
-        "error": "Error: Cloudflare bypass is required",
-        "duration": 4164,
-        "cloudflare": true
+        "status": "pass",
+        "duration": 3636
       },
       {
         "name": "getChapters",
         "runner": {},
-        "status": "fail",
-        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
-        "duration": 1,
-        "cloudflare": true
+        "status": "pass",
+        "duration": 147
       },
       {
         "name": "getChapterDetails",
         "runner": {},
-        "status": "fail",
-        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
-        "duration": 0,
-        "cloudflare": true
+        "status": "pass",
+        "duration": 173
       },
       {
         "name": "Discover returns series",
         "runner": {},
         "status": "pass",
-        "duration": 3284
+        "duration": 4227
       },
       {
         "name": "chapter returns pages",
         "runner": {},
-        "status": "fail",
-        "error": "Error: No chapter pages",
-        "duration": 0,
-        "cloudflare": true
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 170
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 170
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 1869
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 5337
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 9770
       }
     ],
     "summary": {
-      "passed": 3,
-      "failed": 4,
-      "total": 7,
-      "duration": 11526
+      "passed": 14,
+      "failed": 0,
+      "total": 14,
+      "duration": 29963
     }
   },
   "MangaDemon": {
@@ -177,152 +240,342 @@
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSortingOptions",
         "runner": {},
         "status": "pass",
-        "duration": 3419
+        "duration": 3801
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 466
+        "duration": 478
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 453
+        "duration": 432
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "pass",
-        "duration": 713
+        "duration": 449
       },
       {
         "name": "getChapterDetails",
         "runner": {},
         "status": "pass",
-        "duration": 3863
+        "duration": 3828
       },
       {
         "name": "Discover returns series",
         "runner": {},
         "status": "pass",
-        "duration": 547
+        "duration": 520
       },
       {
         "name": "chapter returns pages",
         "runner": {},
         "status": "pass",
         "duration": 0
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 521
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 366
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 457
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 831
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 893
       }
     ],
     "summary": {
-      "passed": 8,
+      "passed": 15,
       "failed": 0,
-      "total": 8,
-      "duration": 9462
+      "total": 15,
+      "duration": 12577
     }
   },
   "HiveToons": {
-    "console": [],
+    "console": [
+      {
+        "time": 1798507858248,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 2.729"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507862421,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 2.557"
+        ],
+        "method": "log"
+      }
+    ],
     "name": "HiveToons tests",
     "tests": [
       {
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 0
+        "duration": 1
       },
       {
         "name": "getSortingOptions",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 3439
+        "duration": 4641
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 305
+        "duration": 343
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "pass",
-        "duration": 647
+        "duration": 653
       },
       {
         "name": "getChapterDetails",
         "runner": {},
         "status": "pass",
-        "duration": 327
+        "duration": 276
       },
       {
         "name": "Discover returns series",
         "runner": {},
         "status": "pass",
-        "duration": 341
+        "duration": 388
       },
       {
         "name": "chapter returns pages",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 2739
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 355
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 380
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 310
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 2856
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 660
       }
     ],
     "summary": {
-      "passed": 8,
+      "passed": 15,
       "failed": 0,
-      "total": 8,
-      "duration": 5061
+      "total": 15,
+      "duration": 13602
     }
   },
   "QiScans": {
     "console": [
       {
-        "time": 1798489577545,
+        "time": 1798507852321,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 0.992"
         ],
         "method": "log"
       },
       {
-        "time": 1798489581521,
+        "time": 1798507856887,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 1"
         ],
         "method": "log"
       },
       {
-        "time": 1798489582522,
+        "time": 1798507857888,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 1"
         ],
         "method": "log"
       },
       {
-        "time": 1798489583522,
+        "time": 1798507858889,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507859890,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507860891,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507861892,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 0"
         ],
         "method": "log"
       },
       {
-        "time": 1798489583867,
+        "time": 1798507862198,
         "args": [
           "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507863197,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0.0010000000000000009"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507863703,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507864705,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507865706,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507866708,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507867710,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507868711,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507869712,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507870713,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 1"
+        ],
+        "method": "log"
+      },
+      {
+        "time": 1798507871713,
+        "args": [
+          "[BasicRateLimiter] rate limit hit, sleeping for 0"
         ],
         "method": "log"
       }
@@ -333,7 +586,7 @@
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 0
+        "duration": 1
       },
       {
         "name": "getSortingOptions",
@@ -345,44 +598,86 @@
         "name": "getSearchResults",
         "runner": {},
         "status": "pass",
-        "duration": 3978
+        "duration": 4568
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 302
+        "duration": 313
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "pass",
-        "duration": 1018
+        "duration": 4032
       },
       {
         "name": "getChapterDetails",
         "runner": {},
         "status": "pass",
-        "duration": 1027
+        "duration": 965
       },
       {
         "name": "Discover returns series",
         "runner": {},
         "status": "pass",
-        "duration": 536
+        "duration": 516
       },
       {
         "name": "chapter returns pages",
         "runner": {},
         "status": "pass",
         "duration": 1
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 989
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 375
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 1023
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 909
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 2997
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "pass",
+        "duration": 3018
       }
     ],
     "summary": {
-      "passed": 8,
+      "passed": 15,
       "failed": 0,
-      "total": 8,
-      "duration": 6863
+      "total": 15,
+      "duration": 19708
     }
   },
   "Comix": {
@@ -393,27 +688,26 @@
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSearchResults",
         "runner": {},
-        "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 3716
+        "status": "pass",
+        "duration": 4994
       },
       {
         "name": "getMangaDetails",
         "runner": {},
         "status": "pass",
-        "duration": 321
+        "duration": 401
       },
       {
         "name": "getChapters",
         "runner": {},
         "status": "fail",
         "error": "Error: Not Implemented",
-        "duration": 323
+        "duration": 302
       },
       {
         "name": "getChapterDetails",
@@ -426,20 +720,163 @@
         "name": "public homepage Discover sections return series",
         "runner": {},
         "status": "pass",
-        "duration": 1383
+        "duration": 1225
       },
       {
         "name": "public series detail is populated",
         "runner": {},
         "status": "pass",
-        "duration": 312
+        "duration": 323
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 487
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 1005
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 368
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 260
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 285
+      },
+      {
+        "name": "keyword search returns results",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 325
+      }
+    ],
+    "summary": {
+      "passed": 10,
+      "failed": 5,
+      "total": 15,
+      "duration": 9975
+    }
+  },
+  "MangaFire": {
+    "console": [],
+    "name": "MangaFire tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 6837
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `mangaId` provided in test data. Unable to infer from `SearchResultsProviding.getSearchResults`",
+        "duration": 0
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 1
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 0
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 4 has correct content",
+        "runner": {},
+        "status": "pass",
+        "duration": 1
+      },
+      {
+        "name": "Action genre filters real search results",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Not Implemented",
+        "duration": 0
       }
     ],
     "summary": {
       "passed": 4,
-      "failed": 3,
-      "total": 7,
-      "duration": 6056
+      "failed": 8,
+      "total": 12,
+      "duration": 6840
     }
   }
 }

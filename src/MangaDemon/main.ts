@@ -29,15 +29,10 @@ import * as cheerio from "cheerio";
 import {
   DOMAIN,
   LATEST_NOVEL_SECTION_ID,
-  LATEST_NOVEL_SECTION_TITLE,
   LATEST_TRANSLATION_SECTION_ID,
-  LATEST_TRANSLATION_SECTION_TITLE,
   LATEST_UPDATES_SECTION_ID,
-  LATEST_UPDATES_SECTION_TITLE,
   MOST_VIEWED_SECTION_ID,
-  MOST_VIEWED_SECTION_TITLE,
   NEW_TITLES_SECTION_ID,
-  NEW_TITLES_SECTION_TITLE,
 } from "./models";
 import { MangaDemonInterceptor } from "./network";
 import { MangaDemonParser } from "./parsers";
@@ -128,31 +123,10 @@ class MangaDemonExtension implements ExtensionImpl<typeof MangaDemonConfig> {
   // Returns the discover sections (e.g., Most Viewed, Latest Updates) for the app's home screen
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     return [
-      {
-        id: MOST_VIEWED_SECTION_ID,
-        title: MOST_VIEWED_SECTION_TITLE,
-        type: DiscoverSectionType.simpleCarousel,
-      },
-      {
-        id: LATEST_TRANSLATION_SECTION_ID,
-        title: LATEST_TRANSLATION_SECTION_TITLE,
-        type: DiscoverSectionType.simpleCarousel,
-      },
-      {
-        id: LATEST_UPDATES_SECTION_ID,
-        title: LATEST_UPDATES_SECTION_TITLE,
-        type: DiscoverSectionType.simpleCarousel,
-      },
-      {
-        id: NEW_TITLES_SECTION_ID,
-        title: NEW_TITLES_SECTION_TITLE,
-        type: DiscoverSectionType.simpleCarousel,
-      },
-      {
-        id: LATEST_NOVEL_SECTION_ID,
-        title: LATEST_NOVEL_SECTION_TITLE,
-        type: DiscoverSectionType.simpleCarousel,
-      },
+      { id: MOST_VIEWED_SECTION_ID, title: "Trending Now", type: DiscoverSectionType.featured },
+      { id: NEW_TITLES_SECTION_ID, title: "New Series", type: DiscoverSectionType.prominentCarousel },
+      { id: LATEST_UPDATES_SECTION_ID, title: "Latest Updates", type: DiscoverSectionType.simpleCarousel },
+      { id: "genres", title: "Genres", type: DiscoverSectionType.genres },
     ];
   }
 
@@ -161,6 +135,15 @@ class MangaDemonExtension implements ExtensionImpl<typeof MangaDemonConfig> {
     section: DiscoverSection,
     metadata: { page?: number } | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
+    if (section.id === "genres") {
+      const genres = (await this.getSearchFilters()).find((filter) => filter.id === "genre");
+      if (!genres || genres.type !== "multiselect") return { items: [] };
+      return {items: genres.options.map((genre) => ({
+        type: "genresCarouselItem",
+        name: genre.value,
+        searchQuery: { title: "", metadata: [{ id: "genre", value: { [genre.id]: "included" } }] },
+      }))};
+    }
     if (section.id === MOST_VIEWED_SECTION_ID) {
       const [_response, buffer] = await Application.scheduleRequest({
         url: `${DOMAIN}/index.php`,
@@ -179,7 +162,7 @@ class MangaDemonExtension implements ExtensionImpl<typeof MangaDemonConfig> {
           }
         });
       }
-      return { items, metadata: undefined };
+      return { items: items.flatMap((i) => i.type === "simpleCarouselItem" ? [{ ...i, type: "featuredCarouselItem" as const, supertitle: i.subtitle }] : []), metadata: undefined };
     }
     if (section.id === LATEST_TRANSLATION_SECTION_ID) {
       const page = metadata?.page ?? 1;
@@ -253,7 +236,7 @@ class MangaDemonExtension implements ExtensionImpl<typeof MangaDemonConfig> {
         });
       }
       return {
-        items,
+        items: items.flatMap((i) => i.type === "simpleCarouselItem" ? [{ ...i, type: "prominentCarouselItem" as const }] : []),
         metadata: realHasNextPage ? { page: page + 1, hasNextPage: true } : undefined,
       };
     }

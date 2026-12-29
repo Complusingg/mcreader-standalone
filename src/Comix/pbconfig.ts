@@ -7,7 +7,7 @@ export default {
   name: "Comix",
   description:
     "Comix - HTML scraper source (comix.ws). Converted from keiyoushi.",
-  version: "1.0.0-alpha.1",
+  version: "1.0.0-alpha.2",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.MATURE,
@@ -17,7 +17,7 @@ export default {
     SourceIntents.CHAPTER_PROVIDING,
     SourceIntents.CLOUDFLARE_BYPASS_PROVIDING,
   ],
-  badges: [{ label: "Mature", textColor: "#FFFFFF", backgroundColor: "#C62828" }],
+  badges: [{ label: "Mature", textColor: "#FFFFFF", backgroundColor: "#C62828" }, {label: "Device test", textColor: "#FFFFFF", backgroundColor: "#995F10"}],
   developers: [{ name: "nicartjay" }, { name: "keiyoushi" }],
 } satisfies ExtensionInfo;
 

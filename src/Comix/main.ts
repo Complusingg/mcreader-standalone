@@ -33,7 +33,7 @@ import * as cheerio from "cheerio";
 import type { CheerioAPI } from "cheerio";
 import * as htmlparser2 from "htmlparser2";
 import { loadImageFromBuffer } from "../utils/descramble/canvas";
-import { ComixSearchForm, type ComixSearchMeta } from "./forms";
+import { ComixSearchForm, GENRES, type ComixSearchMeta } from "./forms";
 
 const BASE_URL = "https://comix.ws";
 const SITE_HOSTS = new Set(["comix.li", "comix.ws", "comix.st", "comix.to"]);
@@ -78,14 +78,25 @@ const BROWSE_BOOTSTRAP = `
   JSON.parse = new Proxy(orig, { apply: function(t,a,args){
     var parsed = Reflect.apply(t,a,args);
     try {
-      var r = parsed && parsed.result;
+      var r = parsed && (parsed.result || parsed.data || parsed);
       if (r && Array.isArray(r.items) && r.items.length>0 && r.items[0] && r.items[0].hid !== undefined) {
-        finish(args[0]);
+        finish(JSON.stringify({result:r}));
       }
     } catch(e){}
     return parsed;
   }});
-  setTimeout(function(){ finish(""); }, 20000);
+  function renderedCards(){
+    var seen=new Set(),items=[];
+    Array.from(document.querySelectorAll('a.card[href*="/title/"], a[href*="/title/"]')).forEach(function(a){
+      var img=a.querySelector("img"), title=a.querySelector(".card__title");
+      var url=a.getAttribute("href")||"", name=title?.textContent?.trim()||img?.getAttribute("alt");
+      if(!url||!name||!img||seen.has(url)||url.split("/").filter(Boolean).length!==2)return;
+      seen.add(url);items.push({url:url,title:name,hid:url.split("/").pop().split("-")[0],poster:{large:img.getAttribute("src")||""}});
+    });
+    var next=Array.from(document.querySelectorAll("button,a")).some(function(b){return !b.disabled && !b.hasAttribute("disabled") && b.getAttribute("aria-disabled")!=="true" && /next/i.test(b.getAttribute("aria-label")||b.getAttribute("title")||"");});
+    if(items.length)finish(JSON.stringify({result:{items:items,meta:{hasNext:next}}}));
+  }
+  setTimeout(function(){renderedCards();finish("");},16000);
 })();
 `;
 
@@ -124,24 +135,47 @@ const CHAPTERS_BOOTSTRAP = `
       else if(++tries>50){ clearInterval(iv); submit(); }
     },100);
   }
+  // Fallback: read the chapter links already rendered by the official website.
+  // Only use this path if the JSON capture has not received a chapter list.
+  var domPage=1, domSeen=new Set(), domLast="", domMode=false;
+  setInterval(function(){
+    if(submitted || (!domMode && items.length))return;
+    var rows=Array.from(document.querySelectorAll(".mchap-row"));
+    if(!rows.length)return;
+    var key=rows.map(function(row){return row.querySelector("a.mchap-row__primary")?.getAttribute("href")||"";}).join("|");
+    if(!key || key===domLast)return;
+    domMode=true;domLast=key;
+    rows.forEach(function(row){
+      var a=row.querySelector("a.mchap-row__primary"), href=a?.getAttribute("href")||"";
+      var number=row.querySelector(".mchap-row__ch")?.textContent?.match(/([0-9]+(?:[.][0-9]+)?)/);
+      if(!href||!number||domSeen.has(href))return;
+      domSeen.add(href);
+      var group=row.querySelector(".mchap-row__group")?.textContent?.trim();
+      items.push({id:href,url:href,number:Number(number[1]),group:group?{name:group}:undefined});
+    });
+    var next=findNextButton(domPage);
+    if(!next || domPage>=50){submit();return;}
+    domPage++;armIdle();next.click();
+  },1500);
   var orig=JSON.parse;
   JSON.parse=new Proxy(orig,{ apply:function(t,a,args){
     var parsed=Reflect.apply(t,a,args);
     try {
-      if(!submitted && parsed && parsed.result && Array.isArray(parsed.result.items) &&
-         parsed.result.items[0] && parsed.result.items[0].id !== undefined &&
-         parsed.result.items[0].number !== undefined){
-        var payloadMangaId=parsed.result.items[0].mangaId;
+      var result=parsed && (parsed.result || parsed.data || parsed);
+      if(!submitted && !domMode && result && Array.isArray(result.items) &&
+         result.items[0] && result.items[0].id !== undefined &&
+         result.items[0].number !== undefined){
+        var payloadMangaId=result.items[0].mangaId;
         if(lockedMangaId===null && payloadMangaId!==undefined) lockedMangaId=String(payloadMangaId);
         if(lockedMangaId===null || payloadMangaId===undefined || String(payloadMangaId)===lockedMangaId){
-          var meta=parsed.result.meta || parsed.result.pagination || {};
+          var meta=result.meta || result.pagination || {};
           var page=meta.page || 1;
           var lastPage=meta.lastPage || meta.last_page || page;
           var hasNext=meta.hasNext || page<lastPage;
           if(!seen.has(page)){
             seen.add(page);
-            for(var i=0;i<parsed.result.items.length;i++){
-              var it=parsed.result.items[i];
+            for(var i=0;i<result.items.length;i++){
+              var it=result.items[i];
               if(lockedMangaId===null || it.mangaId===undefined || String(it.mangaId)===lockedMangaId) items.push(it);
             }
             if(hasNext){ armIdle(); gotoNext(page); } else submit();
@@ -196,7 +230,7 @@ const PAGES_BOOTSTRAP = `
   var op = JSON.parse;
   JSON.parse = new Proxy(op, { apply:function(t,a,args){
     var parsed = Reflect.apply(t,a,args);
-    try { if(!pagesPayload && parsed && parsed.result && parsed.result.pages){ pagesPayload = args[0]; maybeFinish(); } } catch(e){}
+    try {var result=parsed&&(parsed.result||parsed.data||parsed); if(!pagesPayload && result && result.pages){ pagesPayload = JSON.stringify({result:result}); maybeFinish(); } } catch(e){}
     return parsed;
   }});
   // Give the SPA time to issue at least one image request after the page list.
@@ -384,13 +418,14 @@ export class ComixExtension implements ComixImplementation {
       {
         id: "new",
         title: "New Series",
-        type: DiscoverSectionType.simpleCarousel,
+        type: DiscoverSectionType.prominentCarousel,
       },
       {
         id: "latest",
         title: "Latest Updates",
         type: DiscoverSectionType.simpleCarousel,
       },
+      {id: "genres", title: "Genres", type: DiscoverSectionType.genres},
     ];
   }
 
@@ -398,6 +433,11 @@ export class ComixExtension implements ComixImplementation {
     section: DiscoverSection,
     metadata: Metadata | undefined,
   ): Promise<PagedResults<DiscoverSectionItem>> {
+    if (section.id === "genres") return {items: GENRES.map(g => ({
+      type: "genresCarouselItem",
+      name: g.title,
+      searchQuery: {title: "", metadata: {searchMeta: { genres: [g.id], minChap:"", maxChap:"" } }},
+    }))};
     const meta = metadata as ComixMetadata | undefined;
     const page = meta?.page ?? 1;
 
@@ -414,7 +454,7 @@ export class ComixExtension implements ComixImplementation {
         const data = entries[key] as MangaDto[] | {items?: MangaDto[]};
         const manga = Array.isArray(data) ? data : data?.items ?? [];
         const items = this.mapBrowseMangas(manga).map((m) => ({
-          type: section.id === "popular" ? "featuredCarouselItem" as const : "simpleCarouselItem" as const,
+          type: section.id === "popular" ? "featuredCarouselItem" as const : section.id === "new" ? "prominentCarouselItem" as const : "simpleCarouselItem" as const,
           mangaId: m.mangaId, imageUrl: m.imageUrl, title: m.title, metadata: undefined,
         }));
         if (items.length) return {items, metadata: undefined};
@@ -422,14 +462,14 @@ export class ComixExtension implements ComixImplementation {
     }
     const rating = "content_rating=safe,suggestive";
     const sort = section.id === "popular" ? "views_30d" : section.id === "new" ? "created_at" : "chapter_updated_at";
-    const url = `${BASE_URL}/browse?order%5B${sort}%5D=desc&${rating}&page=${page}`;
+    const url = `${BASE_URL}/browse?sort=${sort}:desc&${rating}&page=${page}`;
     const { mangas, hasNextPage } = await this.fetchBrowse(url);
 
     const items: DiscoverSectionItem[] = mangas.map((m) => ({
       type:
         section.id === "popular"
           ? "featuredCarouselItem"
-          : "simpleCarouselItem",
+          : section.id === "new" ? "prominentCarouselItem" : "simpleCarouselItem",
       mangaId: m.mangaId,
       imageUrl: m.imageUrl,
       title: m.title,
@@ -479,15 +519,17 @@ export class ComixExtension implements ComixImplementation {
     const params: string[] = [];
     params.push("content_rating=safe,suggestive");
     if (titleQuery) {
-      params.push(`keyword=${encodeURIComponent(titleQuery)}`);
+      params.push(`q=${encodeURIComponent(titleQuery)}`);
+      params.push("sort=relevance:desc");
     } else {
-      params.push("order%5Bviews_30d%5D=desc");
+      params.push("sort=views_30d:desc");
     }
 
     const searchMeta = (
       query.metadata as { searchMeta?: ComixSearchMeta } | undefined
     )?.searchMeta;
     if (searchMeta) {
+      if (searchMeta.genres?.length) params.push("genres_in=" + encodeURIComponent(searchMeta.genres.join(",")));
       this.addChapterLengthParam(
         params,
         "min_chap",
@@ -502,6 +544,11 @@ export class ComixExtension implements ComixImplementation {
       );
     }
 
+    if (!titleQuery && page === 1 && !searchMeta?.genres?.length && !searchMeta?.minChap && !searchMeta?.maxChap) {
+      const section = (await this.getDiscoverSections())[0]!;
+      const data = await this.getDiscoverSectionItems(section, undefined);
+      return {items: data.items.flatMap(i => i.type === "featuredCarouselItem" ? [{mangaId: i.mangaId, title: i.title, imageUrl: i.imageUrl}] : [])};
+    }
     params.push(`page=${page}`);
 
     const url = `${BASE_URL}/browse?${params.join("&")}`;
@@ -714,6 +761,7 @@ export class ComixExtension implements ComixImplementation {
       });
     }
 
+    if (!pages.length) throw new Error("Comix reader returned no pages. Please retry the chapter in Paperback.");
     return {
       id: chapter.chapterId,
       mangaId: chapter.sourceManga.mangaId,
@@ -737,23 +785,25 @@ export class ComixExtension implements ComixImplementation {
   ): Promise<unknown> {
     const cookies = this.cookieStorageInterceptor.cookiesForUrl(`${BASE_URL}/`);
     const userAgent = await Application.getDefaultUserAgent();
-    const [, buffer] = await Application.scheduleRequest({
+    const [response, buffer] = await Application.scheduleRequest({
       url: pageUrl,
       method: "GET",
     });
-    const $ = cheerio.load(Application.arrayBufferToUTF8String(buffer));
-    $("head").prepend(`<script>${bootstrap}</script>`);
+    if (response.status >= 400) throw new Error("Comix HTTP " + response.status);
+    const original = Application.arrayBufferToUTF8String(buffer);
+    const html = original.replace(/<head[^>]*>/i, match => match + `<script>${bootstrap}</script>`);
     const raw = await Application.executeInWebView({
       source: {
-        html: $.html(),
+        html,
         baseUrl: pageUrl,
-        loadCSS: false,
+        loadCSS: true,
         loadImages: false,
         userAgent,
       },
-      inject: `return window.__comixResult__`,
+      inject: `return window.__comixResult__;`,
       storage: { cookies },
     });
+    for (const cookie of raw.storage?.cookies ?? []) this.cookieStorageInterceptor.setCookie(cookie);
     return raw.result;
   }
 
@@ -773,7 +823,7 @@ export class ComixExtension implements ComixImplementation {
 
   private async captureChapters(pageUrl: string): Promise<ChapterDto[]> {
     const raw = await this.runProxiedWebView(pageUrl, CHAPTERS_BOOTSTRAP);
-    if (!Array.isArray(raw)) return [];
+    if (!Array.isArray(raw) || raw.length === 0) throw new Error("Comix chapter list could not load. Open the series in the website and retry.");
     return raw.filter(
       (c): c is ChapterDto =>
         !!c && typeof c === "object" && (c as ChapterDto).id !== undefined,
@@ -816,7 +866,7 @@ export class ComixExtension implements ComixImplementation {
   }> {
     const items = await this.captureBrowse(url);
 
-    if (!items) return { mangas: [], hasNextPage: false };
+    if (!items) throw new Error("Comix search could not load the site's results. Try opening the website and retrying.");
 
     return { mangas: this.mapBrowseMangas(items.items), hasNextPage: items.hasNextPage };
   }
@@ -1012,7 +1062,7 @@ export class ComixExtension implements ComixImplementation {
     if (!SITE_HOSTS.has(parsedHost)) return undefined;
     if (pathSegments.length < 2 || pathSegments[0] !== "title")
       return undefined;
-    const mangaId = pathSegments[1]!.split("-")[0];
+    const mangaId = pathSegments[1]!;
     if (!mangaId) return undefined;
     return this.parsePath(`/${mangaId}`);
   }
