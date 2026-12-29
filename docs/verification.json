@@ -680,113 +680,6 @@
       "duration": 19708
     }
   },
-  "Comix": {
-    "console": [],
-    "name": "Comix tests",
-    "tests": [
-      {
-        "name": "initialisation",
-        "runner": {},
-        "status": "pass",
-        "duration": 0
-      },
-      {
-        "name": "getSearchResults",
-        "runner": {},
-        "status": "pass",
-        "duration": 4994
-      },
-      {
-        "name": "getMangaDetails",
-        "runner": {},
-        "status": "pass",
-        "duration": 401
-      },
-      {
-        "name": "getChapters",
-        "runner": {},
-        "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 302
-      },
-      {
-        "name": "getChapterDetails",
-        "runner": {},
-        "status": "fail",
-        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
-        "duration": 0
-      },
-      {
-        "name": "public homepage Discover sections return series",
-        "runner": {},
-        "status": "pass",
-        "duration": 1225
-      },
-      {
-        "name": "public series detail is populated",
-        "runner": {},
-        "status": "pass",
-        "duration": 323
-      },
-      {
-        "name": "uniform Discover layout",
-        "runner": {},
-        "status": "pass",
-        "duration": 0
-      },
-      {
-        "name": "Discover section 1 has correct content",
-        "runner": {},
-        "status": "pass",
-        "duration": 487
-      },
-      {
-        "name": "Discover section 2 has correct content",
-        "runner": {},
-        "status": "pass",
-        "duration": 1005
-      },
-      {
-        "name": "Discover section 3 has correct content",
-        "runner": {},
-        "status": "pass",
-        "duration": 368
-      },
-      {
-        "name": "Discover section 4 has correct content",
-        "runner": {},
-        "status": "pass",
-        "duration": 0
-      },
-      {
-        "name": "Action genre filters real search results",
-        "runner": {},
-        "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 260
-      },
-      {
-        "name": "Romance genre filters real search results",
-        "runner": {},
-        "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 285
-      },
-      {
-        "name": "keyword search returns results",
-        "runner": {},
-        "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 325
-      }
-    ],
-    "summary": {
-      "passed": 10,
-      "failed": 5,
-      "total": 15,
-      "duration": 9975
-    }
-  },
   "MangaFire": {
     "console": [],
     "name": "MangaFire tests",
@@ -795,20 +688,20 @@
         "name": "initialisation",
         "runner": {},
         "status": "pass",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getSortingOptions",
         "runner": {},
         "status": "pass",
-        "duration": 0
+        "duration": 2
       },
       {
         "name": "getSearchResults",
         "runner": {},
         "status": "fail",
         "error": "Error: Not Implemented",
-        "duration": 6837
+        "duration": 6124
       },
       {
         "name": "getMangaDetails",
@@ -822,7 +715,7 @@
         "runner": {},
         "status": "fail",
         "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
-        "duration": 1
+        "duration": 0
       },
       {
         "name": "getChapterDetails",
@@ -832,7 +725,7 @@
         "duration": 0
       },
       {
-        "name": "uniform Discover layout",
+        "name": "MangaFire Discover layout",
         "runner": {},
         "status": "pass",
         "duration": 0
@@ -842,7 +735,7 @@
         "runner": {},
         "status": "fail",
         "error": "Error: Not Implemented",
-        "duration": 0
+        "duration": 1
       },
       {
         "name": "Discover section 2 has correct content",
@@ -857,26 +750,127 @@
         "status": "fail",
         "error": "Error: Not Implemented",
         "duration": 0
+      }
+    ],
+    "summary": {
+      "passed": 3,
+      "failed": 7,
+      "total": 10,
+      "duration": 6127
+    }
+  },
+  "Atsumaru": {
+    "console": [],
+    "name": "Atsumaru tests",
+    "tests": [
+      {
+        "name": "initialisation",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSortingOptions",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "getSearchResults",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/collections/manga/documents/search?q=*&query_by=title%2CenglishTitle%2CotherNames%2Cauthors&query_by_weights=4%2C3%2C2%2C1&num_typos=4%2C3%2C2%2C1&include_fields=id%2Ctitle%2CenglishTitle%2Cposter%2CposterSmall%2CposterMedium%2Ctype%2Cmedium%2CisAdult%2CmbContentRating&filter_by=(medium%3A%3D%60Novel%60%20%7C%7C%20(medium%3A%3D%60Comic%60%20%26%26%20type%3A%3D%5B%60Manga%60%2C%60Manhwa%60%2C%60Manhua%60%2C%60OEL%60%5D))%20%26%26%20isAdult%3A%3Dfalse%20%26%26%20(medium%3A%3D%60Novel%60%20%7C%7C%20mbContentRating%3A%3D%5B%60Safe%60%2C%60Suggestive%60%2C%60Erotica%60%5D)%20%26%26%20views%3A%3E0&page=1&per_page=20&sort_by=views%3Adesc",
+        "duration": 4208
+      },
+      {
+        "name": "getMangaDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `mangaId` provided in test data. Unable to infer from `SearchResultsProviding.getSearchResults`",
+        "duration": 1
+      },
+      {
+        "name": "getChapters",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 0
+      },
+      {
+        "name": "getChapterDetails",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No `sourceManga` provided in test data. Unable to infer from `MangaProviding.getMangaDetails`",
+        "duration": 0
+      },
+      {
+        "name": "Discover returns series",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/home2/popular?offset=0&limit=20&timeframe=daily&mediums=Comic%2CNovel&contentRatings=Safe%2CSuggestive%2CErotica",
+        "duration": 2819
+      },
+      {
+        "name": "chapter returns pages",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: No chapter pages",
+        "duration": 1
+      },
+      {
+        "name": "uniform Discover layout",
+        "runner": {},
+        "status": "pass",
+        "duration": 0
+      },
+      {
+        "name": "Discover section 1 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/home2/popular?offset=0&limit=20&timeframe=daily&mediums=Comic%2CNovel&contentRatings=Safe%2CSuggestive%2CErotica",
+        "duration": 4
+      },
+      {
+        "name": "Discover section 2 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/home2/recentlyAdded?offset=0&limit=20&mediums=Comic%2CNovel&contentRatings=Safe%2CSuggestive%2CErotica",
+        "duration": 7
+      },
+      {
+        "name": "Discover section 3 has correct content",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/home2/recentlyUpdated?offset=0&limit=20&mediums=Comic%2CNovel&contentRatings=Safe%2CSuggestive%2CErotica",
+        "duration": 7
       },
       {
         "name": "Discover section 4 has correct content",
         "runner": {},
-        "status": "pass",
-        "duration": 1
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/explore/availableFilters",
+        "duration": 6
       },
       {
         "name": "Action genre filters real search results",
         "runner": {},
         "status": "fail",
-        "error": "Error: Not Implemented",
-        "duration": 0
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/explore/availableFilters",
+        "duration": 3
+      },
+      {
+        "name": "Romance genre filters real search results",
+        "runner": {},
+        "status": "fail",
+        "error": "Error: Request failed with status 403: https://atsu.moe/api/explore/availableFilters",
+        "duration": 5
       }
     ],
     "summary": {
-      "passed": 4,
-      "failed": 8,
-      "total": 12,
-      "duration": 6840
+      "passed": 3,
+      "failed": 12,
+      "total": 15,
+      "duration": 7062
     }
   }
 }

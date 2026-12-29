@@ -12,31 +12,27 @@ export async function runTests(logger: TestLogger) {
   const suite = new TestSuite("MangaFire tests", logger);
   registerDefaultTests(suite, MangaFire, sourceInfo);
 
-
-  suite.test("uniform Discover layout", async () => {
+  suite.test("MangaFire Discover layout", async () => {
     const sections = await MangaFire.getDiscoverSections();
-    if (sections.map((section) => section.title).join("|") !== "Trending Now|New Series|Latest Updates|Genres") {
+    if (
+      sections.map((section) => section.title).join("|") !==
+      "Most Recent Popular|Recommended for You|Latest Updates"
+    ) {
       throw new Error("Unexpected Discover section order");
     }
   });
-  for (const [index, itemType] of [[0, "featuredCarouselItem"], [1, "prominentCarouselItem"], [2, "simpleCarouselItem"], [3, "genresCarouselItem"]] as const) {
+  for (const [index, itemType] of [
+    [0, "featuredCarouselItem"],
+    [1, "prominentCarouselItem"],
+    [2, "simpleCarouselItem"],
+  ] as const) {
     suite.test("Discover section " + (index + 1) + " has correct content", async () => {
       const section = (await MangaFire.getDiscoverSections())[index];
       if (!section) throw new Error("No section");
       const data = await MangaFire.getDiscoverSectionItems(section, undefined);
-      if (!data.items.length || data.items.some(i => i.type !== itemType)) throw new Error("Empty or mismatched section: " + section.title);
+      if (!data.items.length || data.items.some((i) => i.type !== itemType))
+        throw new Error("Empty or mismatched section: " + section.title);
     });
   }
-  suite.test("Action genre filters real search results", async () => {
-    const section = (await MangaFire.getDiscoverSections())[3]!;
-    const data = await MangaFire.getDiscoverSectionItems(section, undefined);
-    const item = data.items.find(g => g.type === "genresCarouselItem" && g.name.toLowerCase() === "action");
-    if (!item || item.type !== "genresCarouselItem") throw new Error("Action genre missing");
-    const result = await MangaFire.getSearchResults(item.searchQuery as never, undefined, undefined);
-    if (!result.items.length) throw new Error("Genre search is empty");
-    const first = await MangaFire.getMangaDetails(result.items[0]!.mangaId);
-    const tags = first.mangaInfo.tagGroups?.flatMap(g=>g.tags) ?? [];
-    if (!tags.some(t=>t.title.toLowerCase()==="action")) throw new Error("First result did not have Action genre");
-  });
   await suite.run();
 }

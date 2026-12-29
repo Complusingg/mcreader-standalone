@@ -1,12 +1,12 @@
 {
-  "buildTime": "2026-12-29T01:31:39.296Z",
+  "buildTime": "2026-12-29T01:44:31.058Z",
   "builtWith": {
     "toolchain": "1.0.0-alpha.95",
     "types": "1.0.0-alpha.95"
   },
   "repository": {
-    "name": "mcreader-standalone",
-    "description": "Paperback 0.9 extensions: Mgeko, Asura Scans, Demonic Scans, HiveToons, QiManga, Comix and MangaFire."
+    "name": "AFO's Extensions",
+    "description": "Paperback 0.9 extensions: Mgeko, Asura Scans, Demonic Scans, HiveToons, QiManga, Atsu and MangaFire."
   },
   "sources": [
     {
@@ -35,39 +35,26 @@
       "id": "AsuraScans"
     },
     {
-      "name": "Comix",
-      "description": "Comix - HTML scraper source (comix.ws). Converted from keiyoushi.",
-      "version": "1.0.0-alpha.2",
+      "name": "Atsu (Atsumaru)",
+      "description": "Extension that pulls content from atsu.moe.",
+      "version": "1.0.0-alpha.27",
       "icon": "icon.png",
       "language": "en",
-      "contentRating": "MATURE",
+      "contentRating": "SAFE",
       "capabilities": [
+        1,
+        16,
         4,
         64,
-        1,
-        16
+        32
       ],
-      "badges": [
-        {
-          "label": "Mature",
-          "textColor": "#FFFFFF",
-          "backgroundColor": "#C62828"
-        },
-        {
-          "label": "Device test",
-          "textColor": "#FFFFFF",
-          "backgroundColor": "#995F10"
-        }
-      ],
+      "badges": [],
       "developers": [
         {
-          "name": "nicartjay"
-        },
-        {
-          "name": "keiyoushi"
+          "name": "Lucifers Circle"
         }
       ],
-      "id": "Comix"
+      "id": "Atsumaru"
     },
     {
       "name": "HiveToons",
@@ -117,7 +104,7 @@
     {
       "name": "MangaFire",
       "description": "Extension that pulls content from mangafire.to.",
-      "version": "1.0.0-alpha.27",
+      "version": "1.0.0-alpha.28",
       "icon": "icon.png",
       "language": "multi",
       "contentRating": "SAFE",

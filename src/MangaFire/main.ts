@@ -20,16 +20,13 @@ import {
   type SearchResultItem,
   type SortingOption,
   type SourceManga,
-  type Tag,
 } from "@paperback/types";
 
 import { MangaFireAdvancedSearchForm } from "./forms/search";
 import { getLanguages, getContentRatings, MangaFireSettingsForm } from "./forms/settings";
 import {
   CHAPTER_PAGE_LIMIT,
-  GENRES,
   SORTS,
-  THEMES,
   TYPES,
   type ApiList,
   type ChapterItem,
@@ -73,33 +70,54 @@ class MangaFireExtension implements ExtensionImpl<typeof MangaFireConfig> {
 
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     return [
-      { id: "popular_section", title: "Trending Now", type: DiscoverSectionType.featured },
-      { id: "new_manga_section", title: "New Series", type: DiscoverSectionType.prominentCarousel },
+      { id: "popular_section", title: "Most Recent Popular", type: DiscoverSectionType.featured },
+      {
+        id: "recommended",
+        title: "Recommended for You",
+        type: DiscoverSectionType.prominentCarousel,
+      },
       { id: "updated_section", title: "Latest Updates", type: DiscoverSectionType.simpleCarousel },
-      { id: "genres_section", title: "Genres", type: DiscoverSectionType.genres },
     ];
   }
 
   async getDiscoverSectionItems(
     section: DiscoverSection,
-    metadata: PageMetadata | undefined,
+    metadata?: PageMetadata,
   ): Promise<PagedResults<DiscoverSectionItem>> {
-    switch (section.id) {
-      case "popular_section":
-        return this.getMangaListSection(metadata, "views_30d", "featuredCarouselItem");
-      case "updated_section":
-        return this.getMangaListSection(metadata, "chapter_updated_at", "simpleCarouselItem");
-      case "new_manga_section":
-        return this.getMangaListSection(metadata, "created_at", "prominentCarouselItem");
-      case "types_section":
-        return this.getGenresSection(TYPES, (id) => ({ types: [id] }));
-      case "genres_section":
-        return this.getGenresSection(GENRES.filter((g) => !["Adult", "Hentai", "Smut"].includes(g.title)), (id) => ({ genres: { [id]: "included" } }));
-      case "themes_section":
-        return this.getGenresSection(THEMES, (id) => ({ themes: [id] }));
-      default:
-        return { items: [] };
-    }
+    if (section.id === "updated_section")
+      return this.getMangaListSection(metadata, "chapter_updated_at", "simpleCarouselItem");
+    if (section.id !== "popular_section" && section.id !== "recommended") return { items: [] };
+    const popular = section.id === "popular_section";
+    const seed = Application.getState("lastReadTitle");
+    if (!popular && (typeof seed !== "string" || !seed))
+      return this.getMangaListSection(metadata, "score", "prominentCarouselItem");
+    const params = { content_ratings: getContentRatings(), types: TYPES.map((t) => t.id) };
+    const [result] = await fetchApi<ApiList<TitleItem>>(
+      this.cookieStorageInterceptor,
+      this.globalRateLimiter,
+      popular
+        ? { path: "/titles/top", params: { ...params, type: "popular", days: 1, limit: 50 } }
+        : { path: "/recommendations", params: { ...params, history: [seed], limit: 30 } },
+    );
+    const titles = result?.data ?? [];
+    if (!titles.length)
+      return this.getMangaListSection(
+        metadata,
+        popular ? "views_7d" : "score",
+        popular ? "featuredCarouselItem" : "prominentCarouselItem",
+      );
+    return {
+      items: parseMangaList(titles).map(
+        ({ mangaId, title, imageUrl, subtitle, contentRating }) => ({
+          type: popular ? "featuredCarouselItem" : "prominentCarouselItem",
+          mangaId,
+          title,
+          imageUrl,
+          subtitle,
+          contentRating,
+        }),
+      ),
+    };
   }
 
   private async getMangaListSection(
@@ -150,22 +168,6 @@ class MangaFireExtension implements ExtensionImpl<typeof MangaFireConfig> {
     return {
       items,
       metadata: data!.meta?.has_more ? { page: page + 1 } : undefined,
-    };
-  }
-
-  private async getGenresSection(
-    options: Tag[],
-    toMetadata: (id: string) => SearchMetadata,
-  ): Promise<PagedResults<DiscoverSectionItem>> {
-    return {
-      items: options.map((option) => ({
-        type: "genresCarouselItem",
-        searchQuery: {
-          title: "",
-          metadata: toMetadata(option.id),
-        },
-        name: option.title,
-      })),
     };
   }
 
@@ -308,6 +310,8 @@ class MangaFireExtension implements ExtensionImpl<typeof MangaFireConfig> {
       },
     );
 
+    if (data?.data.pages.items.length)
+      Application.setState(chapter.sourceManga.mangaId, "lastReadTitle");
     return {
       mangaId: chapter.sourceManga.mangaId,
       id: chapter.chapterId,
